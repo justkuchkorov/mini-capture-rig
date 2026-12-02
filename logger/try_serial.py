@@ -2,6 +2,9 @@ import serial
 
 previous = None
 previous_t = None
+lines = 0
+lost = 0
+biggest = 0
 
 port = serial.Serial("COM5", 115200)
 while True:
@@ -15,10 +18,20 @@ while True:
         if previous is not None and previous_t is not None:
             if (n - previous) != 1:
                 print("jump", previous, n)
-            print(t - previous_t)
+                if (n - previous) > 1:
+                    lost = lost + (n - previous - 1)
+            lines += 1
+            biggest = max(biggest, t - previous_t)
         previous = n
         previous_t = t
     except (ValueError, IndexError):
         print("skip", parts)
         continue
+    if lines == 200:
+        print(lines, lost, biggest)
+        lines = 0
+        lost = 0
+        biggest = 0
+
+
 
