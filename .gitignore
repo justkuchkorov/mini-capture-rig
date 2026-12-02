@@ -2,3 +2,6 @@
 __pycache__/
 .idea/
 *.csv
+*.mp4
+*.mov
+*.MOV
