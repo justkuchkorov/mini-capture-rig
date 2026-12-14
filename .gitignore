@@ -6,3 +6,4 @@ __pycache__/
 *.mov
 *.MOV
 recordings/*.png
+!data/*.csv
