@@ -59,6 +59,17 @@ void loop() {
   }
 
   if (now - last_time >= 5000){
+    if (x%200==0){
+      Wire.beginTransmission(0x68);
+    Wire.write(0x6B);
+    Wire.write(0);
+    Wire.endTransmission();
+
+    Wire.beginTransmission(0x69);
+    Wire.write(0x6B);
+    Wire.write(0);
+    Wire.endTransmission(); 
+    }
   Wire.beginTransmission(0x68);
   Wire.write(0x3B);
   Wire.endTransmission();
