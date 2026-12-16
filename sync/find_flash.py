@@ -3,15 +3,21 @@ from pathlib import Path
 
 import cv2
 
-VIDEO = Path(__file__).parent.parent / "recordings" / "sync_test_1.mp4"
+VIDEO = Path(__file__).parent.parent / "recordings" / "video_2026-12-16_09-29.MOV"
 
 
 def led_on(frame):
-    # YOURS - the rule.
-    # frame is one picture: frame[row, column] gives [blue, green, red], each 0-255.
-    # The picture is 848 x 848, so row and column go from 0 to 847.
-    # Return True if the LED is on in this picture, False if not.
-    raise NotImplementedError("your rule goes here")
+    red = frame[:, :, 2]
+    very_red = red > 240
+    green = frame[:, :, 1]
+    low_green = green < 150
+    n = very_red & low_green
+    correctos = n.sum()
+    if correctos > 17999:
+        return True
+    else:
+        return False
+
 
 
 def save_frame(seconds, name):
