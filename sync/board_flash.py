@@ -1,7 +1,7 @@
 import csv
 t_us_list = []
 count_list = []
-with open("recordings/run_2026-12-16_09-29-52.csv", "r", newline="") as f:
+with open("data/run_2026-12-16_09-29-52.csv", "r", newline="") as f:
     reader = csv.DictReader(f)
     before = 0
     for row in reader:

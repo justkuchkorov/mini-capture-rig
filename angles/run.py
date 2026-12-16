@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-RUN_FILE = ROOT / "data" / "run_2026-12-11_21-30-17.csv"
+RUN_FILE = ROOT / "data" / "run_2026-12-16_09-29-52.csv"  # the pour run; the 11 Dec run is run_2026-12-11_21-30-17.csv
 CALIB_FILE = ROOT / "calib" / "calib.json"
 GYRO_SCALE = 131  # raw counts per deg/s
 
